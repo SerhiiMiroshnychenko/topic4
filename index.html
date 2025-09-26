@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керуючі структури в Python: умови та цикли</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Highlight.js для підсвічування синтаксису -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-controls">
+        <button class="btn btn--secondary" id="prevBtn">← Попередній</button>
+        <span class="slide-counter" id="slideCounter">1 / 11</span>
+        <button class="btn btn--secondary" id="nextBtn">Наступний →</button>
+    </nav>
+
+    <!-- Presentation Container -->
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-content title-slide">
+                <h1>Керуючі структури в Python</h1>
+                <h2>Умови та цикли</h2>
+                <p class="subtitle">Тема 4. Лекція для початкового курсу Python</p>
+                <div class="author-info">
+                    <p>Основи програмування на Python</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Content -->
+        <div class="slide" data-slide="2">
+            <div class="slide-content">
+                <h2>Зміст лекції</h2>
+                <ul class="content-list">
+                    <li><strong>Розділ 1:</strong> Умовні оператори (if, elif, else)</li>
+                    <li><strong>Розділ 2:</strong> Оператор вибору (match-case)</li>
+                    <li><strong>Розділ 3:</strong> Цикл while</li>
+                    <li><strong>Розділ 4:</strong> Цикл for</li>
+                    <li><strong>Розділ 5:</strong> Вкладені цикли</li>
+                    <li><strong>Розділ 6:</strong> Керуючі конструкції</li>
+                    <li><strong>Розділ 7:</strong> Типові помилки</li>
+                    <li><strong>Розділ 8:</strong> Практичні завдання</li>
+                    <li><strong>Висновки</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: If, Elif, Else -->
+        <div class="slide" data-slide="3">
+            <div class="slide-content">
+                <h2>Розділ 1: Умовні оператори</h2>
+                <div class="section-grid">
+                    <div class="concept-card">
+                        <h3>Базовий if</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">age = 18
+if age >= 18:
+    print("Ви можете голосувати!")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>if-else</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">temperature = 25
+if temperature > 20:
+    print("Сьогодні тепло")
+else:
+    print("Сьогодні прохолодно")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>if-elif-else</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">score = 85
+
+if score >= 90:
+    print("Оцінка: відмінно!")
+elif score >= 70:
+    print("Оцінка: добре!")
+elif score >= 50:
+    print("Оцінка: задовільно")
+else:
+    print("Оцінка: незадовільно")</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="concept-explanation">
+                    <h3>Складні умови</h3>
+                    <div class="code-block">
+                        <button class="toggle-btn">Показати код</button>
+                        <pre class="hidden"><code class="language-python">age = 20
+has_license = True
+
+if age >= 18 and has_license:
+    print("Можете водити автомобіль")
+elif age >= 18 and not has_license:
+    print("Спочатку отримайте права")
+else:
+    print("Занадто молоді для водіння")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Match-Case -->
+        <div class="slide" data-slide="4">
+            <div class="slide-content">
+                <h2>Розділ 2: Оператор вибору (match-case)</h2>
+                <div class="section-grid">
+                    <div class="concept-card">
+                        <h3>Базовий match-case</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">day_number = 3
+
+match day_number:
+    case 1:
+        print("Понеділок")
+    case 2:
+        print("Вівторок")
+    case 3:
+        print("Середа")
+    case 4:
+        print("Четвер")
+    case 5:
+        print("П'ятниця")
+    case 6 | 7:
+        print("Вихідний день!")
+    case _:
+        print("Неправильний номер дня")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>Система оцінювання</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">grade = 'B'
+
+match grade:
+    case 'A':
+        print("Відмінно! 90-100 балів")
+    case 'B':
+        print("Добре! 80-89 балів")
+    case 'C':
+        print("Задовільно! 70-79 балів")
+    case 'D':
+        print("Незадовільно! 60-69 балів")
+    case 'F':
+        print("Провал! менше 60 балів")
+    case _:
+        print("Невідома оцінка")</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note-box">
+                    <p><strong>Примітка:</strong> match-case доступний з Python 3.10+</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: While Loop -->
+        <div class="slide" data-slide="5">
+            <div class="slide-content">
+                <h2>Розділ 3: Цикл while</h2>
+                <div class="section-grid">
+                    <div class="concept-card">
+                        <h3>Простий while</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">counter = 1
+while counter <= 5:
+    print(f"Лічільник: {counter}")
+    counter += 1
+print("Цикл завершено!")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>Обчислення суми</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">total = 0
+number = 1
+while number <= 10:
+    total += number
+    number += 1
+print(f"Сума чисел від 1 до 10: {total}")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>while з break</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">count = 0
+while True:
+    count += 1
+    print(f"Ітерація {count}")
+    if count == 3:
+        print("Виходимо з циклу!")
+        break</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <p><strong>⚠️ Увага:</strong> Завжди переконайтесь, що умова циклу зможе стати false, інакше отримаєте нескінченний цикл!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: For Loop -->
+        <div class="slide" data-slide="6">
+            <div class="slide-content">
+                <h2>Розділ 4: Цикл for</h2>
+                <div class="section-grid">
+                    <div class="concept-card">
+                        <h3>Базовий for з range</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">for i in range(5):
+    print(f"Число: {i}")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>range з параметрами</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">print("Числа від 2 до 8:")
+for i in range(2, 9):
+    print(i)
+
+print("Парні числа від 0 до 10:")
+for i in range(0, 11, 2):
+    print(i)</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>Ітерація по рядку</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">name = "Python"
+print("Букви в слові Python:")
+for letter in name:
+    print(f"Буква: {letter}")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>Ітерація по списку</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">fruits = ["яблуко", "банан", "апельсин", "груша"]
+print("Мої улюблені фрукти:")
+for fruit in fruits:
+    print(f"- {fruit}")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Nested Loops -->
+        <div class="slide" data-slide="7">
+            <div class="slide-content">
+                <h2>Розділ 5: Вкладені цикли</h2>
+                <div class="section-grid">
+                    <div class="concept-card">
+                        <h3>Таблиця множення</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">print("Таблиця множення 3x3:")
+for i in range(1, 4):
+    for j in range(1, 4):
+        result = i * j
+        print(f"{i} × {j} = {result}")
+    print("---")  # розділювач між рядками</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>Трикутник зірочок</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">print("Трикутник із зірочок:")
+for i in range(1, 6):
+    for j in range(i):
+        print("*", end="")
+    print()  # новий рядок</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3>Числова сітка</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">print("Числова сітка 4x3:")
+for row in range(4):
+    for col in range(3):
+        number = row * 3 + col + 1
+        print(f"{number:2d}", end=" ")
+    print()  # новий рядок після кожного ряду</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Control Constructs -->
+        <div class="slide" data-slide="8">
+            <div class="slide-content">
+                <h2>Розділ 6: Керуючі конструкції</h2>
+                <div class="control-constructs">
+                    <div class="construct-card">
+                        <h3>break</h3>
+                        <p>Повністю завершує виконання циклу</p>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">for i in range(10):
+    if i == 5:
+        break  # виходимо з циклу
+    print(i)
+# Виведе: 0, 1, 2, 3, 4</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="construct-card">
+                        <h3>continue</h3>
+                        <p>Пропускає поточну ітерацію та переходить до наступної</p>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">print("Непарні числа від 1 до 10:")
+for i in range(1, 11):
+    if i % 2 == 0:
+        continue  # пропускаємо парні числа
+    print(i)</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="construct-card">
+                        <h3>pass</h3>
+                        <p>Нічого не робить, використовується як заглушка</p>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python">for i in range(5):
+    if i == 2:
+        pass  # поки що нічого не робимо
+    else:
+        print(f"Число: {i}")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Common Errors -->
+        <div class="slide" data-slide="9">
+            <div class="slide-content">
+                <h2>Розділ 7: Типові помилки та як їх уникати</h2>
+                <div class="errors-grid">
+                    <div class="error-card">
+                        <h3>❌ Нескінченний цикл</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python"># ПОМИЛКА: Нескінченний цикл
+# counter = 1
+# while counter <= 5:
+#     print(counter)
+#     # Забули збільшити counter!
+
+# ПРАВИЛЬНО:
+counter = 1
+while counter <= 5:
+    print(counter)
+    counter += 1  # Обов'язково змінюємо лічільник!</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="error-card">
+                        <h3>❌ Неправильне розуміння range()</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python"># range(5) дає числа 0, 1, 2, 3, 4 (не включаючи 5!)
+
+print("Числа від 0 до 4:")
+for i in range(5):
+    print(i)
+
+print("Якщо хочемо числа від 1 до 5:")
+for i in range(1, 6):
+    print(i)</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="error-card">
+                        <h3>❌ Неправильні відступи</h3>
+                        <div class="code-block">
+                            <button class="toggle-btn">Показати код</button>
+                            <pre class="hidden"><code class="language-python"># ПОМИЛКА: Неправильні відступи
+# if True:
+# print("Це викличе помилку!")  # Немає відступу
+
+# ПРАВИЛЬНО:
+if True:
+    print("Правильний відступ!")
+    print("Всі рядки в блоці мають однаковий відступ")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Quiz -->
+        <div class="slide" data-slide="10">
+            <div class="slide-content">
+                <h2>Розділ 8: Практичні завдання</h2>
+                
+                <div class="quiz-section">
+                    <h3>Швидка перевірка знань</h3>
+                    <div class="quiz-question" id="quiz1">
+                        <p><strong>Питання 1:</strong> Що виведе цей код?</p>
+                        <pre><code class="language-python">for i in range(3):
+    print(i)</code></pre>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-correct="true">0, 1, 2</button>
+                            <button class="quiz-option" data-correct="false">1, 2, 3</button>
+                            <button class="quiz-option" data-correct="false">0, 1, 2, 3</button>
+                            <button class="quiz-option" data-correct="false">1, 2</button>
+                        </div>
+                        <div class="quiz-feedback hidden"></div>
+                    </div>
+                    
+                    <div class="quiz-question" id="quiz2">
+                        <p><strong>Питання 2:</strong> Яка конструкція краще підходить для меню з 5 варіантами вибору?</p>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-correct="false">if-elif-else</button>
+                            <button class="quiz-option" data-correct="true">match-case</button>
+                            <button class="quiz-option" data-correct="false">while</button>
+                            <button class="quiz-option" data-correct="false">for</button>
+                        </div>
+                        <div class="quiz-feedback hidden"></div>
+                    </div>
+                </div>
+
+                <div class="practice-section">
+                    <h3>Практичні вправи</h3>
+                    <div class="exercise-card">
+                        <h4>Вправа 1: Калькулятор оцінок</h4>
+                        <p>Створіть програму, яка за числовою оцінкою (0-100) виводить текстову оцінку</p>
+                        <div class="exercise-template">
+                            <div class="code-block">
+                                <button class="toggle-btn">Показати шаблон</button>
+                                <pre class="hidden"><code class="language-python">score = int(input("Введіть оцінку: "))
+
+# Напишіть свій код тут
+# 90+ = відмінно, 70-89 = добре, 50-69 = задовільно, <50 = незадовільно</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Summary -->
+        <div class="slide" data-slide="11">
+            <div class="slide-content">
+                <h2>Висновки</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>🔍 Умовні оператори</h3>
+                        <ul>
+                            <li>if, elif, else для логічних рішень</li>
+                            <li>match-case для точного співставлення</li>
+                            <li>Логічні оператори and, or, not</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3>🔄 Цикли</h3>
+                        <ul>
+                            <li>while - коли невідома кількість ітерацій</li>
+                            <li>for - для обробки послідовностей</li>
+                            <li>range() для генерації числових послідовностей</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3>⚙️ Керуючі конструкції</h3>
+                        <ul>
+                            <li>break - вихід з циклу</li>
+                            <li>continue - пропуск ітерації</li>
+                            <li>pass - заглушка</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3>📚 Пам'ятайте</h3>
+                        <ul>
+                            <li>Правильні відступи критично важливі</li>
+                            <li>Уникайте нескінченних циклів</li>
+                            <li>Використовуйте читабельний код</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="final-message">
+                    <h3>🎉 Вітаємо! Ви засвоїли керуючі структури Python!</h3>
+                    <p>Тепер ви готові створювати більш складні та інтерактивні програми.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
